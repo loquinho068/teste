@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosso Cantinho</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5dc; /* bege off-white */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      height: 100%;
+      background: white;
+      border: 10px solid black;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      font-size: 30px;
+      color: red;
+      opacity: 0.5;
+    }
+
+    .hearts span {
+      position: absolute;
+    }
+
+    /* SLIDESHOW */
+    .slideshow {
+      width: 100%;
+      max-height: 40%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .slideshow img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 10px;
+      opacity: 0;
+      position: absolute;
+      transition: opacity 1.5s ease-in-out; /* fade suave */
+    }
+
+    .slideshow img.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    /* TEXTO */
+    .content {
+      flex: 1;
+      width: 100%;
+      text-align: center;
+      font-size: 25px; /* tamanho ajustado */
+      padding: 10px;
+      line-height: 1.5;
+      overflow-y: auto;
+    }
+
+    /* BOTÕES */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .controls button {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      background: red;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .controls button:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hearts">
+      <span style="top:10%; left:20%;">❤️</span>
+      <span style="top:30%; left:70%;">❤️</span>
+      <span style="top:50%; left:40%;">❤️</span>
+      <span style="top:70%; left:10%;">❤️</span>
+      <span style="top:85%; left:80%;">❤️</span>
+    </div>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow" id="slideshow">
+      <img src="Foto1.jpg" class="active" alt="Foto 1">
+      <img src="Foto2.jpg" alt="Foto 2">
+      <img src="Foto3.jpg" alt="Foto 3">
+      <img src="Foto4.jpg" alt="Foto 4">
+      <img src="Foto5.jpg" alt="Foto 5">
+      <img src="Foto6.jpg" alt="Foto 6">
+      <img src="Foto7.jpg" alt="Foto 7">
+      <img src="Foto8.jpg" alt="Foto 8">
+      <img src="Foto9.jpg" alt="Foto 9">
+      <img src="Foto10.jpg" alt="Foto 10">
+    </div>
+
+    <!-- TEXTO -->
+    <div class="content" id="textContent">
+      <p>Há feridas que o tempo insiste em manter abertas, e por muito tempo eu acreditei que jamais encontraria quem soubesse tocar nelas sem me causar dor. Mas então você surgiu — e, de alguma forma inexplicável, o teu toque não só não fere, como cicatriza.</p>
+    </div>
+
+    <!-- BOTÕES -->
+    <div class="controls">
+      <button onclick="previousText()">⬅ Voltar</button>
+      <button onclick="nextText()">Avançar ➡</button>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="Put Your Head On My Shoulder.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    // SLIDESHOW COM FADE
+    const slides = document.querySelectorAll(".slideshow img");
+    let currentSlide = 0;
+
+    function changeSlide() {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add("active");
+    }
+
+    setInterval(changeSlide, 4000); // muda a cada 4s
+
+    // TEXTO CONTROLADO PELOS BOTÕES
+    const texts = [
+      `<p>Há feridas que o tempo insiste em manter abertas, e por muito tempo eu acreditei que jamais encontraria quem soubesse tocar nelas sem me causar dor. Mas então você surgiu — e, de alguma forma inexplicável, o teu toque não só não fere, como cicatriza.</p>`,
+
+      `<p>No meio do caos em que eu me afogava, você se tornou a respiração que me devolve à superfície. Cada palavra sua, cada olhar, é um lembrete silencioso de que eu ainda mereço ser amado — e desejado.</p>`,
+
+      `<p>Às vezes, confesso, me perco no silêncio da minha própria mente. Surge então aquele velho receio, um fantasma que insiste em me assombrar: o medo de perder, o medo de reviver feridas que ainda queimam em mim.</p>`,
+
+      `<p>Mas quando te vejo rodeada de olhares, meu peito se aperta com uma mistura de gratidão e ciúme. Gratidão por ser eu quem segura tua mão, quem ouve tua voz baixinha antes de dormir, quem sente o calor do teu corpo.</p>`,
+
+      `<p>Existe algo em você que me desarma, que atravessa todas as minhas barreiras e chega ao que há de mais cru em mim. Por muito tempo, me culpei por sentir desejo, como se fosse fraqueza. Mas contigo… contigo é diferente.</p>`,
+
+      `<p>Não sinto vergonha em admitir que te desejo. Que o simples roçar da tua pele desperta em mim um incêndio, que teu cheiro me embriaga, que teu olhar me consome. Cada toque teu me deixa faminto.</p>`,
+
+      `<p>Quero sentir tua pele contra a minha, teus seios pressionando meu peito, tua boca implorando pelo meu beijo. Não há distância entre nós quando penso em ti; cada parte tua me chama, me enlouquece.</p>`,
+
+      `<p>E quando penso na tua intimidade, no calor que só você sabe despertar, meu corpo reage antes da mente, e me sinto completamente à mercê do desejo que só você provoca. Contigo não existe vergonha — só paixão.</p>`,
+
+      `<p>É nesse instante, quando penso em você de forma tão absoluta, que percebo o quanto tudo em mim pertence a você. Cada batida do meu coração grita teu nome, cada respiração pede tua proximidade.</p>`,
+
+      `<p>Quero teu beijo intenso, teu sabor, tua intimidade sendo só minha. Mas não é só o teu corpo que me consome. É a tua essência, teu cuidado, tua alma. Eu te quero inteira — corpo e alma, desejo e paixão, amor e fogo.</p>`
+    ];
+
+    let currentIndex = 0;
+    const textContent = document.getElementById("textContent");
+
+    function showText(index) {
+      textContent.innerHTML = texts[index];
+    }
+
+    function nextText() {
+      if (currentIndex < texts.length - 1) {
+        currentIndex++;
+        showText(currentIndex);
+      }
+    }
+
+    function previousText() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        showText(currentIndex);
+      }
+    }
+  </script>
+</body>
+</html>
